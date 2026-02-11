@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NVC Helper - Transform Communication with Non-Violent Communication</title>
+  <meta name="description" content="A tool to help translate direct communication into Non-Violent Communication format. Perfect for code reviews, team feedback, and difficult conversations.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💬 NVC Helper</h1>
+      <p class="subtitle">Transform your communication with Non-Violent Communication</p>
+    </header>
+
+    <main>
+      <section class="intro-card">
+        <h2>What is NVC?</h2>
+        <p>Non-Violent Communication (NVC) is a communication framework by Marshall Rosenberg that helps us express ourselves honestly while hearing others with empathy. It consists of four components:</p>
+        <div class="nvc-components">
+          <div class="component">
+            <span class="icon">👁️</span>
+            <h3>Observation</h3>
+            <p>What you observe, without judgment or evaluation</p>
+          </div>
+          <div class="component">
+            <span class="icon">💭</span>
+            <h3>Feeling</h3>
+            <p>How you feel about what you observed</p>
+          </div>
+          <div class="component">
+            <span class="icon">💡</span>
+            <h3>Need</h3>
+            <p>The underlying need connected to that feeling</p>
+          </div>
+          <div class="component">
+            <span class="icon">🤝</span>
+            <h3>Request</h3>
+            <p>A specific, actionable request</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <h2>Transform Your Message</h2>
+        <div class="input-area">
+          <label for="original-message">Original Message</label>
+          <textarea id="original-message" placeholder="Paste your message here... For example: 'This code is a mess. You need to refactor it properly.'" rows="4"></textarea>
+          <div class="context-row">
+            <label for="context-select">Context</label>
+            <select id="context-select">
+              <option value="general">General</option>
+              <option value="code-review">Code Review</option>
+              <option value="team-feedback">Team Feedback</option>
+              <option value="project-discussion">Project Discussion</option>
+              <option value="personal">Personal Conversation</option>
+            </select>
+          </div>
+          <button id="transform-btn" class="primary-btn">Transform to NVC ✨</button>
+        </div>
+
+        <div id="output-area" class="output-area hidden">
+          <h3>NVC Version</h3>
+          <div class="nvc-output">
+            <div class="output-component">
+              <span class="label">👁️ Observation</span>
+              <p id="output-observation"></p>
+            </div>
+            <div class="output-component">
+              <span class="label">💭 Feeling</span>
+              <p id="output-feeling"></p>
+            </div>
+            <div class="output-component">
+              <span class="label">💡 Need</span>
+              <p id="output-need"></p>
+            </div>
+            <div class="output-component">
+              <span class="label">🤝 Request</span>
+              <p id="output-request"></p>
+            </div>
+          </div>
+          <div class="combined-output">
+            <h4>Combined Message</h4>
+            <p id="output-combined"></p>
+            <button id="copy-btn" class="secondary-btn">📋 Copy to Clipboard</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="examples-section">
+        <h2>Common Scenarios</h2>
+        <div class="examples-grid">
+          <div class="example-card" data-example="code-review-1">
+            <h4>🔍 Code Review</h4>
+            <p class="before">"This function is way too long and hard to read."</p>
+            <button class="try-btn">Try this example</button>
+          </div>
+          <div class="example-card" data-example="deadline">
+            <h4>⏰ Missed Deadline</h4>
+            <p class="before">"You're always late with your deliverables."</p>
+            <button class="try-btn">Try this example</button>
+          </div>
+          <div class="example-card" data-example="meeting">
+            <h4>📅 Meeting Frustration</h4>
+            <p class="before">"These meetings are a waste of time."</p>
+            <button class="try-btn">Try this example</button>
+          </div>
+          <div class="example-card" data-example="documentation">
+            <h4>📝 Documentation</h4>
+            <p class="before">"Why is there no documentation for this?"</p>
+            <button class="try-btn">Try this example</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="feelings-needs-section">
+        <h2>Feelings & Needs Reference</h2>
+        <div class="reference-tabs">
+          <button class="tab-btn active" data-tab="feelings">Feelings</button>
+          <button class="tab-btn" data-tab="needs">Needs</button>
+        </div>
+        <div id="feelings-tab" class="tab-content active">
+          <div class="feelings-grid">
+            <div class="feeling-category">
+              <h4>When needs are met 😊</h4>
+              <div class="tags">
+                <span>grateful</span><span>hopeful</span><span>confident</span>
+                <span>inspired</span><span>relieved</span><span>energized</span>
+                <span>peaceful</span><span>proud</span><span>curious</span>
+              </div>
+            </div>
+            <div class="feeling-category">
+              <h4>When needs aren't met 😔</h4>
+              <div class="tags">
+                <span>frustrated</span><span>worried</span><span>confused</span>
+                <span>overwhelmed</span><span>disappointed</span><span>anxious</span>
+                <span>tired</span><span>discouraged</span><span>concerned</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="needs-tab" class="tab-content">
+          <div class="needs-grid">
+            <div class="need-category">
+              <h4>🎯 Autonomy</h4>
+              <div class="tags">
+                <span>choice</span><span>freedom</span><span>independence</span><span>space</span>
+              </div>
+            </div>
+            <div class="need-category">
+              <h4>🤝 Connection</h4>
+              <div class="tags">
+                <span>belonging</span><span>trust</span><span>respect</span><span>support</span>
+              </div>
+            </div>
+            <div class="need-category">
+              <h4>💡 Meaning</h4>
+              <div class="tags">
+                <span>purpose</span><span>contribution</span><span>growth</span><span>learning</span>
+              </div>
+            </div>
+            <div class="need-category">
+              <h4>⚡ Well-being</h4>
+              <div class="tags">
+                <span>rest</span><span>ease</span><span>safety</span><span>clarity</span>
+              </div>
+            </div>
+            <div class="need-category">
+              <h4>🎨 Expression</h4>
+              <div class="tags">
+                <span>creativity</span><span>honesty</span><span>authenticity</span><span>being heard</span>
+              </div>
+            </div>
+            <div class="need-category">
+              <h4>📐 Order</h4>
+              <div class="tags">
+                <span>predictability</span><span>efficiency</span><span>clarity</span><span>structure</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tips-section">
+        <h2>💡 Tips for NVC in Tech</h2>
+        <div class="tips-grid">
+          <div class="tip">
+            <h4>In Code Reviews</h4>
+            <p>Replace "You should..." with "I wonder if..." or "Have you considered..."</p>
+          </div>
+          <div class="tip">
+            <h4>In Slack/Teams</h4>
+            <p>Start with observation: "I noticed..." rather than accusations or judgments.</p>
+          </div>
+          <div class="tip">
+            <h4>In Standups</h4>
+            <p>Share blockers as needs: "I need clarity on..." instead of "Nobody told me..."</p>
+          </div>
+          <div class="tip">
+            <h4>In Retrospectives</h4>
+            <p>Focus on specific observations and their impact on your work and feelings.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built with 💚 by <a href="https://entazis.dev">entazis.dev</a> • Inspired by Marshall Rosenberg's NVC</p>
+      <p class="footer-note">This tool provides suggestions based on common patterns. For complex conversations, consider NVC training or coaching.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Tracking
+    (function() {
+      const site = 'nvc-helper';
+      const page = location.pathname || '/';
+      fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          metrics: [{
+            name: 'web_page_visits',
+            type: 'counter',
+            value: 1,
+            labels: { site, page }
+          }]
+        })
+      }).catch(() => {});
+    })();
+  </script>
+</body>
+</html>
