@@ -225,11 +225,12 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          site,
           metrics: [{
             name: 'web_page_visits',
             type: 'counter',
             value: 1,
-            labels: { site, page }
+            labels: { page }
           }]
         })
       }).catch(() => {});
