@@ -418,7 +418,7 @@ function trackEvent(action, category = 'interaction') {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      site: 'nvc-helper',
+      site: 'nvc',
       metrics: [{
         name: 'web_events',
         type: 'counter',
